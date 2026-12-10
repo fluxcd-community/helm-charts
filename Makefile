@@ -1,7 +1,7 @@
 # ====================================================================================
 # Setup Project
 
-FLUX2_VERSION ?= v2.10.0
+FLUX2_VERSION ?= v2.10.2
 
 # set the shell to bash always
 SHELL := /bin/bash
