@@ -12,13 +12,13 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Helm
-        uses: azure/setup-helm@v3
+        uses: azure/setup-helm@v5
         with:
-          version: 3.12.1
+          version: 3.22.2
 
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.9'
+          python-version: '3.x'
           check-latest: true
 
       - name: Set up chart-testing
@@ -36,7 +36,7 @@ jobs:
         if: steps.list-changed.outputs.changed == 'true'
         run: |
           helm env
-          helm plugin install https://github.com/helm-unittest/helm-unittest.git --version 0.3.5
+          helm plugin install https://github.com/helm-unittest/helm-unittest.git --version 1.3.0
 
       - name: Run chart-testing (lint)
         run: ct lint --config ct.yaml
