@@ -1,0 +1,30 @@
+suite: test crd-controller clusterrole
+templates:
+  - crd-controller-clusterrole.yaml
+tests:
+  - it: should be empty if rbac is disabled
+    set:
+      rbac.create: false
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: should allow creating SubjectAccessReviews
+    asserts:
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - authorization.k8s.io
+            resources:
+              - subjectaccessreviews
+            verbs:
+              - create
+  - it: should allow HEAD on /livez/ping for flow control
+    asserts:
+      - contains:
+          path: rules
+          content:
+            nonResourceURLs:
+              - /livez/ping
+            verbs:
+              - head
