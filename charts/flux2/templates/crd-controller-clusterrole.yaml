@@ -82,4 +82,15 @@ rules:
   - update
   - patch
   - delete
+- apiGroups:
+  - authorization.k8s.io
+  resources:
+  - subjectaccessreviews
+  verbs:
+  - create
+# required for flow control
+- nonResourceURLs:
+  - /livez/ping
+  verbs:
+  - head
 {{- end }}
