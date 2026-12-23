@@ -130,3 +130,29 @@ tests:
             runAsNonRoot: true
             seccompProfile:
               type: RuntimeDefault
+  - it: should replace the registry and keep the repository path and tag
+    set:
+      global.imageRegistry: mirror.example.com:5000
+      helmController.tag: v1.2.3
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: mirror.example.com:5000/fluxcd/helm-controller:v1.2.3
+  - it: should preserve a custom repository path and digest when changing registries
+    set:
+      global.imageRegistry: mirror.example.com/
+      helmController.image: registry.example.com:5000/team/flux/helm-controller
+      helmController.tag: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: mirror.example.com/team/flux/helm-controller@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+  - it: should keep the namespace of an image without a registry
+    set:
+      global.imageRegistry: mirror.example.com
+      helmController.image: team/helm-controller
+      helmController.tag: custom
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: mirror.example.com/team/helm-controller:custom

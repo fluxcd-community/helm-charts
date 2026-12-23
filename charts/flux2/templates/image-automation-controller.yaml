@@ -60,7 +60,7 @@ spec:
         {{- with .Values.imageAutomationController.extraEnv }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
-        image: {{ template "template.image" .Values.imageAutomationController }}
+        image: {{ template "flux2.image" (dict "component" .Values.imageAutomationController "global" .Values.global) }}
         {{- if .Values.imageAutomationController.imagePullPolicy }}
         imagePullPolicy: {{ .Values.imageAutomationController.imagePullPolicy }}
         {{- else }}

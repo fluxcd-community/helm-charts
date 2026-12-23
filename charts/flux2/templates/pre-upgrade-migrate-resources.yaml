@@ -86,7 +86,7 @@ spec:
       serviceAccountName: "kustomize-controller"
       containers:
       - name: flux-cli-migrate
-        image: {{ template "template.image" .Values.cli }}
+        image: {{ template "flux2.image" (dict "component" .Values.cli "global" .Values.global) }}
         command: ["/usr/local/bin/flux", "migrate", "--timeout={{ .Values.crds.migration.timeout }}"]
         {{- with .Values.crds.migration.resources }}
         resources: {{ toYaml . | nindent 10 }}

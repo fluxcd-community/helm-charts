@@ -32,7 +32,7 @@ spec:
       automountServiceAccountToken: {{ .Values.cli.serviceAccount.automount }}
       containers:
       - name: flux-cli
-        image: {{ template "template.image" .Values.cli }}
+        image: {{ template "flux2.image" (dict "component" .Values.cli "global" .Values.global) }}
         command: ["/usr/local/bin/flux", "check",  "--pre", "--namespace", {{ .Release.Namespace }}]
         {{- with .Values.cli.resources }}
         resources: {{ toYaml . | nindent 10 }}
