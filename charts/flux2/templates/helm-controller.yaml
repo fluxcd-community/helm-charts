@@ -64,7 +64,7 @@ spec:
         {{- with .Values.helmController.extraEnv }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
-        image: {{ template "template.image" .Values.helmController }}
+        image: {{ template "flux2.image" (dict "component" .Values.helmController "global" .Values.global) }}
         {{- if .Values.helmController.imagePullPolicy }}
         imagePullPolicy: {{ .Values.helmController.imagePullPolicy }}
         {{- else }}

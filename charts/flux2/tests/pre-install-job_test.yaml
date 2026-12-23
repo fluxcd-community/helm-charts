@@ -120,3 +120,11 @@ tests:
   - it: should match snapshot of default values
     asserts:
       - matchSnapshot: {}
+  - it: should pull the Flux CLI from the global registry
+    set:
+      global.imageRegistry: mirror.example.com
+      cli.tag: custom
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: mirror.example.com/fluxcd/flux-cli:custom

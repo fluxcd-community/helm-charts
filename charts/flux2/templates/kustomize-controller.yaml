@@ -75,7 +75,7 @@ spec:
               name: {{ .Values.kustomizeController.envFrom.secret.name }}
           {{- end }}
         {{- end }}
-        image: {{ template "template.image" .Values.kustomizeController }}
+        image: {{ template "flux2.image" (dict "component" .Values.kustomizeController "global" .Values.global) }}
         {{- if .Values.kustomizeController.imagePullPolicy }}
         imagePullPolicy: {{ .Values.kustomizeController.imagePullPolicy }}
         {{- else }}

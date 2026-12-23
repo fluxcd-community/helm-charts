@@ -34,3 +34,12 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].resources.requests.memory
           value: 1024Mi
+  - it: should pull the Flux CLI from the global registry during migration
+    set:
+      crds.migration.enabled: true
+      global.imageRegistry: mirror.example.com
+      cli.tag: custom
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: mirror.example.com/fluxcd/flux-cli:custom

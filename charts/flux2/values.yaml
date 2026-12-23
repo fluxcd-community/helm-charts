@@ -1,5 +1,9 @@
 # global
 
+global:
+  # -- Override the registry for all Flux controllers and CLI jobs (e.g. registry.example.com:5000). Repository paths, tags and digests are preserved.
+  imageRegistry: ""
+
 installCRDs: true
 crds:
   # -- Add annotations to all CRD resources, e.g. "helm.sh/resource-policy": keep
