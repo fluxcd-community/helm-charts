@@ -27,6 +27,9 @@ spec:
           - notification-controller
           - image-automation-controller
           - image-reflector-controller
+          {{- if .Values.sourceWatcher.create }}
+          - source-watcher
+          {{- end }}
   podMetricsEndpoints:
 {{ toYaml .Values.prometheus.podMonitor.podMetricsEndpoints | indent 4 }}
 {{- end }}
