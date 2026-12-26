@@ -1,0 +1,20 @@
+suite: test Flux PodMonitor
+templates:
+  - podmonitor.yaml
+tests:
+  - it: should select the source-watcher pod when it is enabled
+    set:
+      prometheus.podMonitor.create: true
+      sourceWatcher.create: true
+    asserts:
+      - contains:
+          path: spec.selector.matchExpressions[0].values
+          content: source-watcher
+
+  - it: should omit source-watcher when it is disabled
+    set:
+      prometheus.podMonitor.create: true
+    asserts:
+      - notContains:
+          path: spec.selector.matchExpressions[0].values
+          content: source-watcher
